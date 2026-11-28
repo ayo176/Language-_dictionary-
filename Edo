@@ -1,1 +1,22 @@
-
+edo_dictionary= {
+                       "eye":"Àrọ̀",
+                       "mouth":"Ùnu",
+                      "leg":"Òwẹ̀",
+                      "hand":"Ọ̀bọ̀",
+                      "head":"Ùhùnmwùn",
+                      "book":"Ẹ̀bẹ̀",
+                      "chair":"Àgá",
+                      "shoe":"Ìbàtà",
+                      "pen":"Ùkọ̀kọ̀",
+                      "table":"Ètébù",
+                      "rice":"Ìzẹ̀",
+                      "beans":"Ìkpekpe",
+                      "fish":"Ẹ̀yẹn",
+                      "meat":"Ẹ̀ranmwẹ̀",
+                      "vegetable":"Ẹ̀bẹ̀-òkhìọ́n",
+                      "go":"Kpàá",
+                      "come":"Ládẹ́",
+                      "sit":"Tòtá",
+                      "stand":"Mùdiá.",
+                      "bring":"Mú rre",
+}
