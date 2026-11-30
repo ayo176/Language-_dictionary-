@@ -1,23 +1,6 @@
-# Language-_dictionary-
-yoruba_dictionary = {
-    "eyes": "oju",
-    "mouth": "enu",
-    "leg": "ese",
-    "hand": "owo",
-    "head": "ori",
-    "book": "iwe",
-    "chair":"Àga",
-    "shoe": "bata",
-    "pen":"Kálámù",
-    "table":"Tábìlì",
-    "rice": "iresi",
-    "beans": "ewa",
-    "fish": "eja",
-    "chicken": "eran",
-    "vegetable": "efo",
-    "go": "lo",
-    "come": "wa",
-    "sit": "joko",
-    "sleep": "dido",
-    "bring": "gbe wa"
-}
+Language-_dictionary
+BHU/26/04/09/0107
+BHU 26/04/09/0071
+BHU/26/04/09/0109
+BHU/26/04/09/
+BHU/26/04/09/
