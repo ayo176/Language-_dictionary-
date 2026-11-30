@@ -20,4 +20,3 @@ hausa_dictionary = {
     "table": "tebur",
     "chair": "kujera"
 }
-
