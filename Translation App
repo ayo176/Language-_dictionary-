@@ -1,0 +1,158 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# combined multi-language dictionary database
+languages_data = {
+"Yoruba": {
+     "eyes": "oju",
+     "mouth": "enu",
+     "leg": "ese",
+     "hand": "owo",
+     "head": "ori",
+     "book": "iwe",
+     "chair":"Àga",
+     "shoe": "bata",
+     "pen":"Kálámù",
+     "table":"Tábìlì",
+     "rice": "iresi",
+     "beans": "ewa",
+     "fish": "eja",
+     "chicken": "eran",
+     "vegetable": "efo",
+     "go": "lo",
+     "come": "wa",
+     "sit": "joko",
+     "sleep": "dido",
+     "bring": "gbe wa"}
+   "Edo": {
+                       "eye":"Àrọ̀",
+                       "mouth":"Ùnu",
+                      "leg":"Òwẹ̀",
+                      "hand":"Ọ̀bọ̀",
+                      "head":"Ùhùnmwùn",
+                      "book":"Ẹ̀bẹ̀",
+                      "chair":"Àgá",
+                      "shoe":"Ìbàtà",
+                      "pen":"Ùkọ̀kọ̀",
+                      "table":"Ètébù",
+                      "rice":"Ìzẹ̀",
+                      "beans":"Ìkpekpe",
+                      "fish":"Ẹ̀yẹn",
+                      "meat":"Ẹ̀ranmwẹ̀",
+                      "vegetable":"Ẹ̀bẹ̀-òkhìọ́n",
+                      "go":"Kpàá",
+                      "come":"Ládẹ́",
+                      "sit":"Tòtá",
+                      "stand":"Mùdiá.",
+                      "bring":"Mú rre",}
+"Hausa": {
+    "eyes": "ido",
+    "mouth": "baki",
+    "leg": "kafa",
+    "hand": "hannu",
+    "head": "kai",
+    "book": "littafi",
+    "shoe": "takalmi",
+    "rice": "shinkaffa",
+    "beans": "wake",
+    "fish": "kifi",
+    "meat": "nama",
+    "vegetable": "kayanlambu",
+    "go": "je",
+    "come": "zo",
+    "sit": "zauna",
+    "stand": "tsaya",
+    "bring": "kawo",
+    "pen": "alkalami",
+    "table": "tebur",
+    "chair": "kujera"}
+"Igala": {
+"eyes": "eju",
+"mouth": "alu",
+"leg": "ere",
+"hand": "owo",
+"head": "oji",
+"book": "otakida",
+"shoe": "eda",
+"rice": "osikapa",
+"beans": "egwa",
+"fish": "eja",
+"meat": "ela",
+"vegetable": "enmi",
+"go": "lo",
+"come": "ya",
+"sit": "gwane",
+"sleep": "lolu",
+"bring": "du wa",
+"pen": "kalamu",
+"table": "tabulu",
+"chair": "ode"}
+"Igbo": {
+"eyes": "Anya",
+"mouth": "Onu",
+"leg": "Ukwu",
+"head": "Isi",
+"hand": "Aka",
+"book": "Akwukwo",
+"shoe": "Akpukpo ukwu",
+"table": "Tebulu",
+"pen": "Mkpisi odee",
+"chair": "Oche",
+"rice": "Osikapa",
+"beans": "Agwa",
+"fish": "Azu",
+"meat": "Anu",
+"vegetable": "Akwukwo nri",
+"go": "Gaa",
+"come": "Bia",
+"sit": "Nodu ala",
+"stand": "Guzo oto",
+"bring": "Weta"
+  }
+}
+
+def search_word():
+    selected_lang = lang_var.get()
+    word = entry_word.get().strip().lower()
+    if not word:
+        messagebox.showwarning("Input Error", "Please enter a word to search.")
+        return
+        
+    lang_dict = languages_data.get(selected_lang, {})
+    
+    text_result.config(state=tk.NORMAL)
+    text_result.delete("1.0", tk.END)
+    
+    if word in lang_dict:
+        translation = lang_dict[word]
+        text_result.insert(tk.END, f"Language: {selected_lang}\nWord: {word}\nTranslation: {translation}")
+    else:
+        text_result.insert(tk.END, f"Sorry, '{word}' was not found in the {selected_lang} dictionary.")
+        
+    text_result.config(state=tk.DISABLED)
+
+# GUI Setup
+root = tk.Tk()
+root.title("COS 101 Translation App")
+root.geometry("450x350")
+
+label_title = tk.Label(root, text="COS 101 Translation App", font=("Arial", 16, "bold"))
+label_title.pack(pady=10)
+
+# Dropdown menu to select language
+lang_var = tk.StringVar(root)
+lang_var.set("English")  # Default option
+lang_menu = tk.OptionMenu(root, lang_var, *languages_data.keys())
+lang_menu.config(font=("Arial", 12))
+lang_menu.pack(pady=5)
+
+entry_word = tk.Entry(root, font=("Arial", 14))
+entry_word.pack(pady=5)
+
+btn_search = tk.Button(root, text="Search", font=("Arial", 12), command=search_word)
+btn_search.pack(pady=5)
+
+text_result = tk.Text(root, font=("Arial", 12), wrap=tk.WORD, height=5, state=tk.DISABLED)
+text_result.pack(pady=10, padx=10, fill=tk.BOTH)
+
+root.mainloop()
